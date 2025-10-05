@@ -1,0 +1,178 @@
+:root {
+  --bg-1: #0b1220;
+  --bg-2: #081224;
+  --accent: #60a5fa;
+  --accent-2: #7c3aed;
+  --muted: #94a3b8;
+  --card-bg: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --radius: 12px;
+  --gap: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 500px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: #e6eef8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 32px 20px;
+  gap: 18px;
+}
+
+header {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(6px) saturate(120%);
+  background: linear-gradient(180deg, var(--card-bg), rgba(255,255,255,0.02));
+  border: 1px solid var(--glass-border);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+}
+
+h1 {
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  color: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.controls {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button, select, input[type=range] {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(124,58,237,0.18), inset 0 -2px 0 rgba(0,0,0,0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:active { transform: translateY(1px) scale(0.997); }
+button:hover { box-shadow: 0 10px 30px rgba(124,58,237,0.22); }
+
+select, input[type=range] {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 8px 12px;
+}
+
+.controls .group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.panel {
+  width: 100%;
+  max-width: 1100px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  padding: 18px;
+  box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 420px;
+  width: 100%;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.bar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(96,165,250,0.12));
+  width: 100%;
+  border-radius: 8px 8px 4px 4px;
+  transition: height 260ms cubic-bezier(.2,.9,.2,1), transform 160ms;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.6), inset 0 -6px 18px rgba(255,255,255,0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(96,165,250,0.28), rgba(124,58,237,0.18));
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+.bar.highlight {
+  transform: translateY(-6px) scaleX(1.02);
+  box-shadow: 0 12px 28px rgba(124,58,237,0.18);
+}
+
+.bar-label {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.88);
+  text-shadow: 0 2px 6px rgba(2,6,23,0.6);
+}
+
+footer {
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  background: transparent;
+}
+
+/* Responsive: convert bar widths to fraction-based layout */
+@media (min-width: 700px) {
+  .bars { gap: 8px; }
+  .bar { width: calc((100% - 40px) / 30); }
+}
+
+@media (max-width: 699px) {
+  header { flex-direction: column; gap: 12px; align-items: stretch; }
+  .bar { border-radius: 6px; }
+  .bars { height: 300px; }
+}
